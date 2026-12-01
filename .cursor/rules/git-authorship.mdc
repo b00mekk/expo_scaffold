@@ -1,0 +1,13 @@
+---
+description: Jedyny contributor to wlasciciel konta GitHub — bez CursorAgent i innych AI.
+alwaysApply: true
+---
+
+# Git authorship
+
+**CONTRIBUTOREM JEST TYLKO WŁAŚCICIEL KONTA GITHUB — NIE DODAWAJ CURSORAGENT ANI INNYCH AI AGENTÓW.**
+
+- Author / Committer = wyłącznie konto właściciela repo (np. `b00mekk`).
+- **Zakaz** trailerów `Co-authored-by:` dla Cursor, CursorAgent, `cursoragent@cursor.com` i jakiegokolwiek AI/agenta.
+- Nie dodawaj AI jako collaboratora, contributors w README, ani w plikach licencji/NOTICE.
+- Po każdym `git commit` sprawdź `git log -1 --format=full` — jeśli weszło Co-authored-by AI, usuń to amendem / nowym commitem bez trailera (gdy historia jeszcze nie poszła na remote chroniony).

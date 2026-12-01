@@ -1,0 +1,26 @@
+---
+description: Obowiazkowe UX DNA — agent musi stosowac skille ux-dna, apple-hig, laws-of-ux, product-ux-patterns przy kazdej pracy nad UI/flow.
+alwaysApply: true
+---
+
+# Mandatory UX DNA
+
+To repo to scaffold mobilny z **obowiązkowym** standardem UX.
+
+## Musisz
+1. Przed każdą zmianą UI, ekranu, nawigacji, flow, copy, motion lub stanów (empty/loading/error) **przeczytaj i zastosuj**:
+   - `.cursor/skills/ux-dna/SKILL.md`
+   - `.cursor/skills/apple-hig/SKILL.md`
+   - `.cursor/skills/laws-of-ux/SKILL.md`
+   - `.cursor/skills/product-ux-patterns/SKILL.md`
+2. Traktuj checklistę z `ux-dna` jako bramkę — nie merge’uj mentalnie „wystarczy że działa”.
+3. Po zmianie UI wymień 2–3 konkretne zasady (HIG / Laws of UX / wzorzec produktowy), które zastosowałeś.
+
+## Nie wolno
+- Pomijać skilli UX „bo mały fix”
+- Generować generycznego AI UI (fioletowe gradienty, pill spam, glow, puste dashboardy)
+- Używać EAS Build (patrz `expo-mobile-factory`) zamiast lokalnego APK / GHA IPA
+
+## Źródła
+- https://developer.apple.com/design/human-interface-guidelines
+- https://lawsofux.com/
