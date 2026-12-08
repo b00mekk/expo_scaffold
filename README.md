@@ -1,84 +1,35 @@
-# mobile_app
+# expo_scaffold
 
-Szablon Expo (TypeScript + Expo Router) z lokalnym APK i sideloadowalnym IPA przez GitHub Actions — **bez EAS Build** i **bez płatnego Apple Developer**.
+Szablon Expo (SDK 58) pod Expo Go, lokalne APK i sideload IPA. UI bazuje na `NativeTabs` i `@expo/ui` — bez własnej paczki komponentów na start.
 
-## Szybki start (Expo Go)
-
-1. Zainstaluj [Expo Go](https://expo.dev/go) na telefonie.
-2. W katalogu projektu:
+## Start
 
 ```powershell
 npm install
 npm start
 ```
 
-3. Zeskanuj QR kod w Expo Go.
-
-## Build Android (APK)
-
-Wymagania: **JDK 17**, Android SDK (`ANDROID_HOME`).
+Goły stub w `app/`. Żeby zobaczyć pełny przykład:
 
 ```powershell
-npm run build:android
+npm run dev:example
 ```
 
-Gotowy plik ląduje w `builds/app-<wersja>-<data>.apk`. Skopiuj na telefon i zainstaluj (źródła nieznane).
+Example (`npm run dev:example`):
+- **UI** — stack z demami `@expo/ui`
+- **UX** — Stack ze Studiem wzorców (`@expo/ui` + community) + haptyka
+- **Settings** — motyw jasny / ciemny / system
 
-## Build iOS (IPA pod sideload)
-
-Na Windows nie da się lokalnie zbudować IPA. Używamy GitHub Actions (`macos-latest`) → **unsigned IPA**.
-
-### 1. Repo na GitHubie + `gh`
-
-```powershell
-gh auth login
-```
-
-### 2. Odpal build
+## Build
 
 ```powershell
+npm run build:android   # APK → builds/
 gh workflow run build-ipa.yml
-gh run watch
+npm run fetch:ipa       # IPA → builds/
 ```
 
-### 3. Pobierz do `builds/`
+IPA jest unsigned pod Sideloadly/AltStore (darmowe Apple ID, ~7 dni). Bez EAS.
 
-```powershell
-npm run fetch:ipa
-```
+## Dla agentów
 
-### 4. Sideload na iPhone
-
-1. [Sideloadly](https://sideloadly.io/) lub AltStore.
-2. Darmowe Apple ID + plik `builds/*.ipa`.
-3. Ustawienia → Ogólne → VPN i zarządzanie urządzeniem → zaufaj certyfikatowi.
-
-**Limit:** darmowy certyfikat wygasa po ok. **7 dniach** — trzeba ponowić sideload. Bez konta Apple Developer nie ma TestFlight / App Store.
-
-## Skrypty npm
-
-| Komenda | Opis |
-|---------|------|
-| `npm start` | Dev server + Expo Go |
-| `npm run android` / `ios` / `web` | Start z platformą |
-| `npm run build:android` | APK → `builds/` |
-| `npm run fetch:ipa` | Pobierz IPA z Actions → `builds/` |
-
-## UX DNA (obowiązkowe dla agentów)
-
-Każdy agent na tym repo **musi** stosować skille:
-
-| Skill | Rola |
-|-------|------|
-| `.cursor/skills/ux-dna/` | Orkiestrator + checklista jakości |
-| `.cursor/skills/apple-hig/` | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines) |
-| `.cursor/skills/laws-of-ux/` | [Laws of UX](https://lawsofux.com/) |
-| `.cursor/skills/product-ux-patterns/` | Wzorce Apple / Airbnb / Uber |
-| `.cursor/skills/expo-mobile-factory/` | Expo Go + APK/IPA |
-
-Wymuszenie: `.cursor/rules/ux-dna-mandatory.mdc` (`alwaysApply: true`) + `AGENTS.md`.
-
-## Uwagi
-
-- Foldery `android/` i `ios/` powstają przy prebuild (są w `.gitignore`).
-- Zmień `ios.bundleIdentifier` / `android.package` w `app.json` przed pierwszym release.
+Zasady siedzą w `AGENTS.md` i `.cursor/`. Krótko: używaj native UI Expo, nie dokładaj custom komponentów dopóki ktoś o to nie poprosi

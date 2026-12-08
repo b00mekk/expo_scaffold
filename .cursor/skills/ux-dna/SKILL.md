@@ -1,48 +1,42 @@
 ---
 name: ux-dna
 description: >-
-  Obowiazkowe DNA UX tego scaffoldu. Stosuj przy kazdej zmianie UI, ekranu,
-  nawigacji, flow, copy, motion, stanu pustego/bledu/ladowania, onboarding,
-  formularzy lub review UX. Orkiestruje apple-hig, laws-of-ux i
-  product-ux-patterns. Inspiracja: Apple, Airbnb, Uber.
+  Bazowe UX tego scaffoldu. Bierz przy ekranach, flow, copy, empty/error/loading
+  i nawigacji. Ciągnie apple-hig, laws-of-ux i product-ux-patterns.
 ---
 
-# UX DNA (obowiązkowe)
+# UX DNA
 
-Przed implementacją lub zmianą UI **zawsze**:
-1. Przeczytaj ten skill.
-2. Przeczytaj [apple-hig](../apple-hig/SKILL.md), [laws-of-ux](../laws-of-ux/SKILL.md), [product-ux-patterns](../product-ux-patterns/SKILL.md).
-3. Zastosuj checklistę poniżej. Bez wyjątków „na szybko”.
+Zanim kodujesz UI, przeczytaj też:
+
+- [apple-hig](../apple-hig/SKILL.md)
+- [laws-of-ux](../laws-of-ux/SKILL.md)
+- [product-ux-patterns](../product-ux-patterns/SKILL.md)
 
 Źródła: [Apple HIG](https://developer.apple.com/design/human-interface-guidelines), [Laws of UX](https://lawsofux.com/).
 
-## Cel jakości
-UX ma czuć się jak topowe appki (Apple / Airbnb / Uber): spokojna hierarchia, jasny primary action, natychmiastowy feedback, zero zbędnego tarcia, znajome wzorce, dopracowane stany brzegowe.
+## Po co to
 
-## Workflow każdej zmiany UI
+Chcemy spokojne, znajome ekrany — bliżej Apple / Airbnb / Uber niż „dashboard z 12 kaflami”. Jedna jasna akcja, szybki feedback, ogarnięte stany brzegowe.
 
-```
-UX Progress:
-- [ ] Cel ekranu / flow w 1 zdaniu
-- [ ] Jedna primary action (Von Restorff / Selective Attention)
-- [ ] Hierarchia: tytuł → treść → secondary
-- [ ] Touch targets ≥ 44pt, bezpieczne marginesy (HIG + Fitts)
-- [ ] Feedback < 400ms lub skeleton/progress (Doherty)
-- [ ] Empty / loading / error / success zaprojektowane
-- [ ] Copy: konkretny, ludzki, bez żargonu
-- [ ] Motion: celowy, krótki, nie dekoracyjny szum
-- [ ] Accessibility: kontrast, Dynamic Type-friendly, labels
-- [ ] Porównanie z wzorcem z product-ux-patterns
-```
+## Szybki przegląd przed merge’em mentalnym
 
-## Zakazy (czerwone flagi)
-- Dashboard-like clutter na pierwszym ekranie bez potrzeby
-- Wiele równorzędnych CTA
-- Formularz ściany pól bez progressive disclosure
-- Generic „AI look”: fioletowe gradienty, pill overload, glow, puste ilustracje
-- Ukrywanie krytycznej akcji w overflow bez powodu
-- Brak stanu błędu / pustego
-- Onboarding-manual zamiast learn-by-doing (Paradox of the Active User)
+- Co ten ekran ma zrobić? (1 zdanie)
+- Jedna primary action
+- Tytuł → treść → reszta
+- Target ≥ 44pt
+- Feedback od razu albo skeleton
+- Empty / loading / error istnieją
+- Copy konkretne, bez korpo-bełkotu
+- Zero zbędnego motion
+- Native UI (`NativeTabs`, `@expo/ui`), nie własny kit bez prośby
 
-## Po implementacji
-Krótko nazwij 2–3 zasady UX, które świadomie zastosowałeś (np. „Hick: 3 opcje zamiast 8”, „Jakob: tab bar jak systemowy”).
+## Raczej nie
+
+- Pierwszy ekran jak panel admina
+- Pięć równorzędnych CTA
+- Formularz-ściana
+- Fioletowe gradienty, glow, pill overload
+- Onboarding-slajdy zanim app coś zrobi
+
+Na koniec: wymień 2–3 zasady, które faktycznie użyłeś.

@@ -1,54 +1,45 @@
-# mobile_app — agent notes
+# Notatki dla agenta
 
-Expo / React Native. Priorytet: **topowy UX** + Expo Go w dewelopmencie + natywne APK/IPA bez EAS.
+Expo Router + TypeScript. Dev w Expo Go. Buildy: lokalne APK / GHA IPA (bez EAS).
 
-## OBOWIĄZKOWE: UX DNA
+## UI
 
-Przy **każdej** pracy nad UI / flow / copy / navigation przeczytaj i stosuj (bez wyjątków):
+- Taby: `expo-router/native-tabs`
+- Sekcje w tabie (UI, UX i kolejne): **Stack** z natywnym headerem — bez własnego „Wstecz”
+- Kontrolki: `@expo/ui` (universal), potem `@expo/ui/community/*`, dopiero w razie potrzeby `@expo/ui/swift-ui` / `@expo/ui/jetpack-compose`
+- Nie zakładaj `components/` ani „design systemu”, dopóki user tego nie chce
+- Example: `example/app/` → `npm run dev:example` (taby UI / UX / Settings)
+
+## UX
+
+Zanim ruszysz UI, zajrzyj do:
 
 1. `.cursor/skills/ux-dna/SKILL.md`
 2. `.cursor/skills/apple-hig/SKILL.md`
 3. `.cursor/skills/laws-of-ux/SKILL.md`
 4. `.cursor/skills/product-ux-patterns/SKILL.md`
 
-Reguła Cursor `alwaysApply`: `.cursor/rules/ux-dna-mandatory.mdc`
+Na koniec napisz 2–3 konkretne decyzje UX, które świadomie wziąłeś.
 
-Źródła: [Apple HIG](https://developer.apple.com/design/human-interface-guidelines), [Laws of UX](https://lawsofux.com/)
-
-Po zmianie UI: wymień 2–3 zastosowane zasady.
-
-## Expo docs (nie ufaj pamięci)
-
-1. Major `expo` z `package.json`.
-2. Docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. Indeks: https://docs.expo.dev/llms.txt
-
-## Commands
+## Komendy
 
 ```bash
-npx expo install <package>   # zawsze zamiast npm add
-npx expo start               # Expo Go
+npx expo install <pkg>
+npm start
+npm run dev:example
 npx tsc --noEmit
-npm run build:android        # APK → builds/
+npm run build:android
 gh workflow run build-ipa.yml
-npm run fetch:ipa            # IPA → builds/
+npm run fetch:ipa
 ```
 
-Skill buildów: `.cursor/skills/expo-mobile-factory/SKILL.md`
+Build skill: `.cursor/skills/expo-mobile-factory/SKILL.md`
 
-## Navigation
+## Git
 
-Expo Router — trasy w `app/` (nie `src/app/`). Import `Link`, `router`, `useLocalSearchParams` z `expo-router`.
+Contributor = tylko właściciel konta GitHub. Zero `Co-authored-by: Cursor` i podobnych. Bez rozdmuchanych opisów commitów, jeśli nikt o nie nie prosił.
 
-## Building (bez EAS)
+## Reszta
 
-- **Nie używaj** `eas build` / EAS cloud.
-- Android: `scripts/build-android.ps1` → `builds/*.apk`
-- iOS sideload: `.github/workflows/build-ipa.yml` (unsigned IPA) → `npm run fetch:ipa` → Sideloadly/AltStore
-- Bez płatnego Apple Developer; darmowy cert ~7 dni
-
-## Rules
-
-- `ios/` i `android/` generowane przez prebuild (gitignore) — konfiguruj przez `app.json` / config plugins.
-- Expo Go tylko z bundlowanymi modułami; native poza Go = własny APK/IPA.
-- Preferuj oficjalne moduły Expo.
+- Docs Expo czytaj pod aktualny major z `package.json`, nie z pamięci
+- `android/` / `ios/` powstają z prebuild — konfiguracja przez `app.config.js` / pluginy

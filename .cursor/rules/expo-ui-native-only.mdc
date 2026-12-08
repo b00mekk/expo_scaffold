@@ -1,0 +1,23 @@
+---
+description: Domyslnie NativeTabs + @expo/ui + Stack; custom komponenty tylko na prosbe.
+alwaysApply: true
+---
+
+# Native UI
+
+Domyślnie:
+
+- taby → `expo-router/native-tabs`
+- sekcje w tabie (UI, UX i kolejne) → **Stack** (`expo-router` `Stack`) z natywnym headerem / back
+- kontrolki → `@expo/ui` (universal)
+- example → `example/app` (`npm run dev:example`)
+
+## Importy `@expo/ui`
+
+1. **`@expo/ui`** — domyślnie (universal)
+2. **`@expo/ui/community/*`** — gdy potrzebujesz community control (segmented-control, menu, pager-view, …)
+3. **`@expo/ui/swift-ui`** / **`@expo/ui/jetpack-compose`** — dopiero gdy trzeba kontrolki/modyfikatora tylko na jednej platformie (np. ColorPicker / Gauge albo FAB / Snackbar)
+
+Można mieszać w jednej appce. Nie buduj własnego back buttona zamiast stacka.
+
+Nie zakładaj `components/` ani własnego tab bara, dopóki user o to nie poprosi.

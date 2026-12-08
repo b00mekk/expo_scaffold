@@ -1,17 +1,13 @@
-# Przykłady decyzji
+# Krótkie przykłady
 
-## Home jak Uber, nie jak dashboard
-Źle: 6 kafli (Historia, Płatności, Promo, Pomoc, Ustawienia, Szukaj).  
-Dobrze: pole „Dokąd?” + ostatnie cele + ewentualnie aktywny przejazd.
+**Home**  
+Źle: 6 kafli „bo mamy feature’y”.  
+Dobrze: jedno pole / CTA + ewentualnie ostatnie rzeczy.
 
-## Lista jak Airbnb
-Źle: gęsta tabela z 8 kolumnami meta.  
-Dobrze: media + tytuł + 1 linia meta + cena; reszta na detalu.
+**Lista**  
+Źle: 8 meta w wierszu.  
+Dobrze: tytuł + 1 meta + wartość; reszta na detalu.
 
-## Formularz jak Apple
-Źle: wszystkie pola na raz + Alert na każdy błąd.  
-Dobrze: sekcje, inline errors, Done w nav, smart keyboard types.
-
-## Sukces jak Peak-End
-Źle: natychmiastowy redirect bez potwierdzenia.  
-Dobrze: krótki success z numerem/ETA/CTA „Gotowe” / „Śledź”.
+**Form**  
+Źle: wszystko naraz + alert na każdy błąd.  
+Dobrze: sekcje, błąd przy polu, sensowny Done.
