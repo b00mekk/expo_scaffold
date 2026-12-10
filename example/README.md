@@ -5,7 +5,7 @@ npm run dev:example
 ```
 
 - **UI** — Stack z demami `@expo/ui`
-- **UX** — Stack ze Studiem wzorców (`@expo/ui` + community gdy trzeba)
+- **UX** — Stack z UX Showcase (SwiftUI Form, CardRail, SankeyChart)
 - **Settings** — motyw jasny / ciemny / system
 
 ## Importy

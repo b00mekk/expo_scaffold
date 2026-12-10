@@ -7,7 +7,7 @@ export default function UiStackLayout() {
         headerLargeTitle: true,
         headerShadowVisible: false,
       }}>
-      <Stack.Screen name="index" options={{ title: 'Expo UI' }} />
+      <Stack.Screen name="index" options={{ title: 'UI Showcase' }} />
       <Stack.Screen name="text-host" options={{ title: 'Text / Host / Column' }} />
       <Stack.Screen name="button" options={{ title: 'Button' }} />
       <Stack.Screen name="text-input" options={{ title: 'TextInput' }} />
